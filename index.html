@@ -257,16 +257,10 @@ const MAP_DEFS=[
     const rightPts=[[CX+bW/2,CY-padH/2],[CX+padW+bW/2,CY-padH/2],[CX+padW+bW/2,CY+padH/2],[CX+bW/2,CY+padH/2],[CX+bW/2,CY+bH/2],[CX+bW/2,CY-bH/2]];
     const bridgePts=[[CX-bW/2,CY-bH/2],[CX+bW/2,CY-bH/2],[CX+bW/2,CY+bH/2],[CX-bW/2,CY+bH/2]];
     return{multiPoly:[leftPts,rightPts,bridgePts],obstacles:[],holes:[]};}},
-  // DOUBLE BRIDGE: horizontal + vertical crossing
+  // CROSSROADS: plus/cross shape
   {name:'CROSSROADS',type:'bridge',fn:()=>{
-    const bH=65,bW=65;
-    const pad=170;
-    const corners=[
-      [[CX-pad-bW/2-pad,CY-pad-bH/2],[CX-bW/2,CY-pad-bH/2],[CX-bW/2,CY-bH/2],[CX-bW/2-bH,CY-bH/2],[CX-bW/2-bH,CY-pad-bH/2-pad],...[], // simplified: big octagon center + 4 corner pads
-      ]],
-    ];
-    // simpler: plus shape + 4 corner pads
-    const plus=[[CX-bW,CY-280],[CX+bW,CY-280],[CX+bW,CY-bW],[CX+280,CY-bW],[CX+280,CY+bW],[CX+bW,CY+bW],[CX+bW,CY+280],[CX-bW,CY+280],[CX-bW,CY+bW],[CX-280,CY+bW],[CX-280,CY-bW],[CX-bW,CY-bW]];
+    const bW=70,bH=70;
+    const plus=[[CX-bW,CY-280],[CX+bW,CY-280],[CX+bW,CY-bH],[CX+280,CY-bH],[CX+280,CY+bH],[CX+bW,CY+bH],[CX+bW,CY+280],[CX-bW,CY+280],[CX-bW,CY+bH],[CX-280,CY+bH],[CX-280,CY-bH],[CX-bW,CY-bH]];
     return{pts:plus,obstacles:[],holes:[]};}},
   // TIRES MAP: rectangle with tire obstacles (bouncers)
   {name:'TIRE YARD',type:'tires',fn:()=>{
